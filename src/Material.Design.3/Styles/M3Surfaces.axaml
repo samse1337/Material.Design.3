@@ -1,0 +1,167 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:MaterialDesign3.Controls"
+        xmlns:motion="using:MaterialDesign3.Motion">
+    <!-- M3 Expressive Surface Cards -->
+    <Style Selector="Border.m3-card">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerLow}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <Style Selector="Border.m3-card-default">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainer}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <Style Selector="Border.m3-card-interactive">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerLow}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="20" />
+        <Setter Property="BoxShadow" Value="0 0 0 0 #00000000" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.18" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.18" />
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.18" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.m3-card-interactive:pointerover">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerHigh}" />
+        <Setter Property="BoxShadow" Value="0 2 10 0 #14000000" />
+    </Style>
+
+    <Style Selector="Border.m3-list-card">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerLow}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="BoxShadow" Value="0 0 0 0 #00000000" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.18" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.18" />
+                <BoxShadowsTransition Property="BoxShadow" Duration="0:0:0.18" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.m3-list-card:pointerover">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainer}" />
+        <Setter Property="BoxShadow" Value="0 3 12 0 #14000000" />
+    </Style>
+
+    <Style Selector="Button.m3-card-surface">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="18,14" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Root"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True">
+                    <Panel>
+                        <Border x:Name="PART_StateLayer"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Background="{DynamicResource M3OnSurface}"
+                                Opacity="0"
+                                IsHitTestVisible="False">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+                        <controls:M3RippleLayer RippleBrush="{DynamicResource M3OnSurface}"
+                                                ClipCornerRadius="{TemplateBinding CornerRadius}" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.m3-card-surface:pointerover /template/ Border#PART_StateLayer">
+        <Setter Property="Opacity" Value="0.06" />
+    </Style>
+    <Style Selector="Button.m3-card-surface:pressed /template/ Border#PART_StateLayer">
+        <Setter Property="Opacity" Value="0.11" />
+    </Style>
+
+    <Style Selector="Border.m3-card-hero">
+        <Setter Property="Background" Value="{DynamicResource M3PrimaryContainer}" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="26" />
+        <Setter Property="BoxShadow" Value="0 8 28 0 #22000000" />
+    </Style>
+
+    <Style Selector="Border.m3-card-tonal">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainer}" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <Style Selector="Border.m3-card-outlined">
+        <Setter Property="Background" Value="{DynamicResource M3Surface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="20" />
+    </Style>
+
+    <Style Selector="Border.m3-floating-toolbar">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerHighest}" />
+        <Setter Property="CornerRadius" Value="24" />
+        <Setter Property="Padding" Value="12,8" />
+        <Setter Property="BoxShadow" Value="0 12 32 0 #44000000" />
+    </Style>
+
+    <!-- Segmented Setting Cards (12dp outer / 4dp inner) -->
+    <Style Selector="Border.m3-seg-single, Border.m3-seg-top, Border.m3-seg-mid, Border.m3-seg-bottom">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainer}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="18,14" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.16" />
+            </Transitions>
+        </Setter>
+    </Style>
+    <Style Selector="Border.m3-seg-single:pointerover, Border.m3-seg-top:pointerover, Border.m3-seg-mid:pointerover, Border.m3-seg-bottom:pointerover">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerHigh}" />
+    </Style>
+    <Style Selector="Border.m3-seg-single">
+        <Setter Property="CornerRadius" Value="12" />
+    </Style>
+    <Style Selector="Border.m3-seg-top">
+        <Setter Property="CornerRadius" Value="12,12,4,4" />
+    </Style>
+    <Style Selector="Border.m3-seg-mid">
+        <Setter Property="CornerRadius" Value="4" />
+    </Style>
+    <Style Selector="Border.m3-seg-bottom">
+        <Setter Property="CornerRadius" Value="4,4,12,12" />
+    </Style>
+
+</Styles>

@@ -1,0 +1,443 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:MaterialDesign3.Controls"
+        xmlns:motion="using:MaterialDesign3.Motion">
+    <!-- M3 Outlined TextBox -->
+    <Style Selector="TextBox.m3-outlined">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource M3Primary}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource M3PrimaryContainer}" />
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource M3OnSurfaceVariant}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3Outline}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="14,10" />
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="MinHeight" Value="46" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                <BrushTransition Property="Background" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border x:Name="PART_Border"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                        <Panel>
+                            <Border x:Name="PART_HoverOverlay"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    Background="{DynamicResource M3OnSurface}"
+                                    Opacity="0"
+                                    IsHitTestVisible="False">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.15" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+
+                            <Grid ColumnDefinitions="Auto,*,Auto" Margin="{TemplateBinding Padding}">
+                                <ContentPresenter Grid.Column="0"
+                                                  Content="{TemplateBinding InnerLeftContent}"
+                                                  VerticalAlignment="Center"
+                                                  Margin="0,0,8,0"
+                                                  IsVisible="{TemplateBinding InnerLeftContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                <Panel Grid.Column="1" VerticalAlignment="Stretch">
+                                    <Panel x:Name="PART_StandardPlaceholderHost"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           IsHitTestVisible="False">
+                                        <TextBlock x:Name="PART_Placeholder"
+                                                   Text="{TemplateBinding PlaceholderText}"
+                                                   Foreground="{TemplateBinding PlaceholderForeground}"
+                                                   FontSize="{TemplateBinding FontSize}"
+                                                   Opacity="0.80"
+                                                   IsHitTestVisible="False"
+                                                   VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                                            <TextBlock.Transitions>
+                                                <Transitions>
+                                                    <DoubleTransition Property="Opacity" Duration="0:0:0.15" Easing="CubicEaseOut" />
+                                                </Transitions>
+                                            </TextBlock.Transitions>
+                                            <TextBlock.IsVisible>
+                                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                    <Binding Path="Text"
+                                                             RelativeSource="{RelativeSource TemplatedParent}"
+                                                             Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                                                    <Binding Path="PreeditText"
+                                                             ElementName="PART_TextPresenter"
+                                                             Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                                                </MultiBinding>
+                                            </TextBlock.IsVisible>
+                                        </TextBlock>
+                                    </Panel>
+
+                                    <TextBlock x:Name="PART_FloatingPlaceholder"
+                                               IsVisible="{TemplateBinding UseFloatingPlaceholder}"
+                                               Text="{TemplateBinding PlaceholderText}"
+                                               Foreground="{TemplateBinding PlaceholderForeground}"
+                                               FontSize="{TemplateBinding FontSize}"
+                                               Opacity="0.82"
+                                               IsHitTestVisible="False"
+                                               HorizontalAlignment="Left"
+                                               VerticalAlignment="Center"
+                                               RenderTransformOrigin="0%,50%"
+                                               RenderTransform="translate(0px, 0px) scale(1)">
+                                        <TextBlock.Transitions>
+                                            <Transitions>
+                                                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.18" Easing="CubicEaseOut" />
+                                                <BrushTransition Property="Foreground" Duration="0:0:0.16" />
+                                                <DoubleTransition Property="Opacity" Duration="0:0:0.16" />
+                                            </Transitions>
+                                        </TextBlock.Transitions>
+                                    </TextBlock>
+
+                                    <ScrollViewer x:Name="PART_ScrollViewer"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                  HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                                                  VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                                        <TextPresenter x:Name="PART_TextPresenter"
+                                                       Text="{TemplateBinding Text, Mode=TwoWay}"
+                                                       CaretIndex="{TemplateBinding CaretIndex}"
+                                                       SelectionStart="{TemplateBinding SelectionStart}"
+                                                       SelectionEnd="{TemplateBinding SelectionEnd}"
+                                                       TextAlignment="{TemplateBinding TextAlignment}"
+                                                       TextWrapping="{TemplateBinding TextWrapping}"
+                                                       LineHeight="{TemplateBinding LineHeight}"
+                                                       PasswordChar="{TemplateBinding PasswordChar}"
+                                                       RevealPassword="{TemplateBinding RevealPassword}"
+                                                       SelectionBrush="{TemplateBinding SelectionBrush}"
+                                                       SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                                       CaretBrush="{TemplateBinding CaretBrush}"
+                                                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    </ScrollViewer>
+                                </Panel>
+                                <ContentPresenter Grid.Column="2"
+                                                  Content="{TemplateBinding InnerRightContent}"
+                                                  VerticalAlignment="Center"
+                                                  Margin="8,0,0,0"
+                                                  IsVisible="{TemplateBinding InnerRightContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                            </Grid>
+                        </Panel>
+                    </Border>
+
+                    <Border x:Name="PART_FocusRing"
+                            Background="Transparent"
+                            BorderBrush="{DynamicResource M3Primary}"
+                            BorderThickness="2"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Opacity="0"
+                            IsHitTestVisible="False">
+                        <Border.Transitions>
+                            <Transitions>
+                                <DoubleTransition Property="Opacity" Duration="0:0:0.16" Easing="CubicEaseOut" />
+                            </Transitions>
+                        </Border.Transitions>
+                    </Border>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="TextBox.m3-outlined:pointerover">
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OnSurface}" />
+    </Style>
+    <Style Selector="TextBox.m3-outlined:pointerover /template/ Border#PART_HoverOverlay">
+        <Setter Property="Opacity" Value="0.03" />
+    </Style>
+    <Style Selector="TextBox.m3-outlined:focus /template/ Border#PART_FocusRing">
+        <Setter Property="Opacity" Value="1" />
+    </Style>
+    <Style Selector="TextBox.m3-outlined:focus /template/ Border#PART_HoverOverlay">
+        <Setter Property="Opacity" Value="0" />
+    </Style>
+    <Style Selector="TextBox.m3-outlined:focus /template/ TextBlock#PART_Placeholder">
+        <Setter Property="Opacity" Value="0.52" />
+    </Style>
+    <Style Selector="TextBox.m3-outlined[UseFloatingPlaceholder=True]">
+        <Setter Property="MinHeight" Value="54" />
+        <Setter Property="Padding" Value="14,8" />
+    </Style>
+    <Style Selector="TextBox.m3-outlined[UseFloatingPlaceholder=True] /template/ Panel#PART_StandardPlaceholderHost">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector="TextBox.m3-outlined[UseFloatingPlaceholder=True] /template/ ScrollViewer#PART_ScrollViewer">
+        <Setter Property="Margin" Value="0,14,0,0" />
+    </Style>
+    <Style Selector="TextBox.m3-outlined[UseFloatingPlaceholder=True]:not(:empty) /template/ TextBlock#PART_FloatingPlaceholder">
+        <Setter Property="RenderTransform" Value="translate(0px, -13px) scale(0.78)" />
+        <Setter Property="Opacity" Value="0.88" />
+    </Style>
+    <Style Selector="TextBox.m3-outlined[UseFloatingPlaceholder=True]:focus /template/ TextBlock#PART_FloatingPlaceholder">
+        <Setter Property="RenderTransform" Value="translate(0px, -13px) scale(0.78)" />
+        <Setter Property="Foreground" Value="{DynamicResource M3Primary}" />
+        <Setter Property="Opacity" Value="1" />
+    </Style>
+
+    <!-- M3 SearchBar TextBox -->
+    <Style Selector="TextBox.m3-search">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerHigh}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource M3Primary}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource M3PrimaryContainer}" />
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource M3OnSurfaceVariant}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="1.5" />
+        <Setter Property="CornerRadius" Value="28" />
+        <Setter Property="Padding" Value="16,0" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="Height" Value="48" />
+        <Setter Property="MinHeight" Value="48" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.16" />
+                <BrushTransition Property="BorderBrush" Duration="0:0:0.16" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid ColumnDefinitions="Auto,*,Auto" Margin="{TemplateBinding Padding}">
+                        <controls:M3Icon Grid.Column="0"
+                                         Kind="Search"
+                                         Size="20"
+                                         Foreground="{DynamicResource M3OnSurfaceVariant}"
+                                         Margin="0,0,12,0" />
+                        <Panel Grid.Column="1" VerticalAlignment="Center" ClipToBounds="True">
+                            <TextBlock x:Name="PART_Placeholder"
+                                       Text="{TemplateBinding PlaceholderText}"
+                                       Foreground="{TemplateBinding PlaceholderForeground}"
+                                       FontSize="{TemplateBinding FontSize}"
+                                       Opacity="0.80"
+                                       TextTrimming="CharacterEllipsis"
+                                       IsHitTestVisible="False"
+                                       VerticalAlignment="Center">
+                                <TextBlock.IsVisible>
+                                    <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                        <Binding Path="Text"
+                                                 RelativeSource="{RelativeSource TemplatedParent}"
+                                                 Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                                        <Binding Path="PreeditText"
+                                                 ElementName="PART_TextPresenter"
+                                                 Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                                    </MultiBinding>
+                                </TextBlock.IsVisible>
+                            </TextBlock>
+                            <ScrollViewer HorizontalScrollBarVisibility="Hidden"
+                                          VerticalScrollBarVisibility="Disabled">
+                                <TextPresenter x:Name="PART_TextPresenter"
+                                               Text="{TemplateBinding Text, Mode=TwoWay}"
+                                               CaretIndex="{TemplateBinding CaretIndex}"
+                                               SelectionStart="{TemplateBinding SelectionStart}"
+                                               SelectionEnd="{TemplateBinding SelectionEnd}"
+                                               SelectionBrush="{TemplateBinding SelectionBrush}"
+                                               SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                               CaretBrush="{TemplateBinding CaretBrush}"
+                                               VerticalAlignment="Center" />
+                            </ScrollViewer>
+                        </Panel>
+                        <ContentPresenter Grid.Column="2"
+                                          Content="{TemplateBinding InnerRightContent}"
+                                          VerticalAlignment="Center"
+                                          Margin="8,0,0,0"
+                                          IsVisible="{TemplateBinding InnerRightContent, Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="TextBox.m3-search:focus">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerHighest}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3Primary}" />
+    </Style>
+
+    <!-- Chromeless M3 Bare TextBox (used inside M3TextField / M3SearchBar / M3SearchView) -->
+    <Style Selector="TextBox.m3-bare">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource M3Primary}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource M3PrimaryContainer}" />
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource M3OnSurfaceVariant}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Background="Transparent">
+                    <TextBlock x:Name="PART_Placeholder"
+                               Text="{TemplateBinding PlaceholderText}"
+                               Foreground="{TemplateBinding PlaceholderForeground}"
+                               FontSize="{TemplateBinding FontSize}"
+                               TextWrapping="{TemplateBinding TextWrapping}"
+                               Opacity="0.72"
+                               IsHitTestVisible="False"
+                               HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                               VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
+                        <TextBlock.IsVisible>
+                            <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                <Binding Path="Text"
+                                         RelativeSource="{RelativeSource TemplatedParent}"
+                                         Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                                <Binding Path="PreeditText"
+                                         ElementName="PART_TextPresenter"
+                                         Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                            </MultiBinding>
+                        </TextBlock.IsVisible>
+                    </TextBlock>
+                    <ScrollViewer x:Name="PART_ScrollViewer"
+                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                                  VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                        <TextPresenter x:Name="PART_TextPresenter"
+                                       Text="{TemplateBinding Text, Mode=TwoWay}"
+                                       CaretIndex="{TemplateBinding CaretIndex}"
+                                       SelectionStart="{TemplateBinding SelectionStart}"
+                                       SelectionEnd="{TemplateBinding SelectionEnd}"
+                                       TextAlignment="{TemplateBinding TextAlignment}"
+                                       TextWrapping="{TemplateBinding TextWrapping}"
+                                       LineHeight="{TemplateBinding LineHeight}"
+                                       PasswordChar="{TemplateBinding PasswordChar}"
+                                       RevealPassword="{TemplateBinding RevealPassword}"
+                                       SelectionBrush="{TemplateBinding SelectionBrush}"
+                                       SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                       CaretBrush="{TemplateBinding CaretBrush}"
+                                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </ScrollViewer>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="TextBox.m3-bare:pointerover">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+    <Style Selector="TextBox.m3-bare:focus">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+    </Style>
+
+    <!-- M3 ComboBox Styling with 120Hz Dropdown Animation & Chevron -->
+    <Style Selector="ComboBox.m3-combo">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainer}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+        <Setter Property="PlaceholderForeground" Value="{DynamicResource M3OnSurfaceVariant}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3Outline}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Padding" Value="14,0,10,0" />
+        <Setter Property="FontSize" Value="13.5" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="MaxDropDownHeight" Value="280" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border x:Name="Background"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            MinWidth="{TemplateBinding MinWidth}">
+                        <Grid ColumnDefinitions="*,Auto" Margin="{TemplateBinding Padding}">
+                            <Panel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock x:Name="PlaceholderTextBlock"
+                                           Text="{TemplateBinding PlaceholderText}"
+                                           Foreground="{TemplateBinding PlaceholderForeground}"
+                                           FontSize="{TemplateBinding FontSize}"
+                                           IsHitTestVisible="False"
+                                           VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                           IsVisible="{TemplateBinding SelectionBoxItem, Converter={x:Static ObjectConverters.IsNull}}" />
+                                <ContentPresenter Content="{TemplateBinding SelectionBoxItem}"
+                                                  ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                  HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                  VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                            </Panel>
+                            <controls:M3Icon x:Name="PART_DropChevron"
+                                             Grid.Column="1"
+                                             Kind="ChevronDown"
+                                             Size="17"
+                                             Foreground="{DynamicResource M3OnSurfaceVariant}"
+                                             Margin="10,0,0,0"
+                                             VerticalAlignment="Center"
+                                             RenderTransformOrigin="50%,50%"
+                                             RenderTransform="rotate(0deg)">
+                                <controls:M3Icon.Transitions>
+                                    <Transitions>
+                                        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.20" Easing="CubicEaseOut" />
+                                    </Transitions>
+                                </controls:M3Icon.Transitions>
+                            </controls:M3Icon>
+                        </Grid>
+                    </Border>
+                    <Popup x:Name="PART_Popup"
+                           IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
+                           Placement="BottomEdgeAlignedLeft"
+                           PlacementTarget="Background"
+                           MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                           MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                           IsLightDismissEnabled="True">
+                        <Border x:Name="PopupBorder"
+                                motion:M3MotionBehavior.AnimateDropdown="True"
+                                Background="{DynamicResource M3SurfaceContainerHigh}"
+                                BorderBrush="{DynamicResource M3OutlineVariant}"
+                                BorderThickness="1"
+                                CornerRadius="12"
+                                Padding="4"
+                                Margin="0,4,0,0"
+                                BoxShadow="0 10 28 0 #38000000">
+                            <ScrollViewer HorizontalScrollBarVisibility="Disabled"
+                                          VerticalScrollBarVisibility="Auto">
+                                <ItemsPresenter x:Name="PART_ItemsPresenter"
+                                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ComboBox.m3-combo:pointerover">
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OnSurface}" />
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerHigh}" />
+    </Style>
+    <Style Selector="ComboBox.m3-combo:dropdownopen">
+        <Setter Property="BorderBrush" Value="{DynamicResource M3Primary}" />
+        <Setter Property="BorderThickness" Value="2" />
+    </Style>
+    <Style Selector="ComboBox.m3-combo:dropdownopen /template/ controls|M3Icon#PART_DropChevron">
+        <Setter Property="RenderTransform" Value="rotate(180deg)" />
+        <Setter Property="Foreground" Value="{DynamicResource M3Primary}" />
+    </Style>
+    <Style Selector="ComboBoxItem">
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="12,9" />
+        <Setter Property="Margin" Value="0,1" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource M3StateHover}" />
+    </Style>
+    <Style Selector="ComboBoxItem:selected /template/ ContentPresenter">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainer}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+    </Style>
+    <Style Selector="ComboBoxItem:selected">
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+
+</Styles>

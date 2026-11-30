@@ -1,0 +1,103 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:MaterialDesign3.Controls"
+             x:Class="MaterialDesign3.Controls.M3SplitButton"
+             x:DataType="controls:M3SplitButton">
+
+    <UserControl.Styles>
+        <Style Selector="Button.m3-split-part">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel Background="Transparent">
+                        <Border x:Name="PART_StateLayer"
+                                Background="{TemplateBinding Foreground}"
+                                Opacity="0"
+                                IsHitTestVisible="False">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+                        <controls:M3RippleLayer RippleBrush="{TemplateBinding Foreground}" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.m3-split-part:pointerover /template/ Border#PART_StateLayer">
+            <Setter Property="Opacity" Value="0.08" />
+        </Style>
+        <Style Selector="Button.m3-split-part:pressed /template/ Border#PART_StateLayer">
+            <Setter Property="Opacity" Value="0.14" />
+        </Style>
+    </UserControl.Styles>
+
+    <Border x:Name="PART_Container"
+            Height="40"
+            CornerRadius="20"
+            Background="{DynamicResource M3Primary}"
+            ClipToBounds="True">
+        <Grid ColumnDefinitions="Auto,1,Auto">
+            <Button x:Name="PART_PrimaryButton"
+                    Grid.Column="0"
+                    Classes="m3-split-part"
+                    Foreground="{DynamicResource M3OnPrimary}"
+                    Padding="18,0,14,0"
+                    Height="40"
+                    Click="OnPrimaryButtonClick">
+                <StackPanel Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                    <controls:M3Icon x:Name="PART_LeadingIcon"
+                                     Kind="{Binding IconKind, RelativeSource={RelativeSource AncestorType=controls:M3SplitButton}}"
+                                     IsFilled="True"
+                                     Size="18"
+                                     Foreground="{Binding #PART_PrimaryButton.Foreground}"
+                                     VerticalAlignment="Center" />
+                    <TextBlock x:Name="PART_Label"
+                               Text="Action"
+                               FontSize="13.5"
+                               FontWeight="SemiBold"
+                               Foreground="{Binding #PART_PrimaryButton.Foreground}"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </Button>
+
+            <Border x:Name="PART_Divider"
+                    Grid.Column="1"
+                    Width="1"
+                    Height="20"
+                    VerticalAlignment="Center"
+                    Background="{DynamicResource M3OnPrimary}"
+                    Opacity="0.24"
+                    IsHitTestVisible="False" />
+
+            <Button x:Name="PART_MenuButton"
+                    Grid.Column="2"
+                    Classes="m3-split-part"
+                    Foreground="{DynamicResource M3OnPrimary}"
+                    Width="38"
+                    Height="40"
+                    Padding="0"
+                    ToolTip.Tip="More options"
+                    Click="OnMenuButtonClick">
+                <controls:M3Icon x:Name="PART_Chevron"
+                                 Kind="ChevronDown"
+                                 Size="18"
+                                 Foreground="{Binding #PART_MenuButton.Foreground}"
+                                 HorizontalAlignment="Center"
+                                 VerticalAlignment="Center"
+                                 RenderTransformOrigin="50%,50%" />
+            </Button>
+        </Grid>
+    </Border>
+</UserControl>

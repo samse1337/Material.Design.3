@@ -1,0 +1,186 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:MaterialDesign3.Controls"
+        xmlns:motion="using:MaterialDesign3.Motion">
+    <!-- M3 Filter Chip Style -->
+    <Style Selector="ToggleButton.m3-chip">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariant}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3Outline}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="FontSize" Value="12.5" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True">
+                    <Panel>
+                        <Border x:Name="PART_ChipState"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Opacity="0"
+                                IsHitTestVisible="False" />
+                        <controls:M3RippleLayer RippleBrush="{TemplateBinding Foreground}"
+                                                ClipCornerRadius="{TemplateBinding CornerRadius}" />
+                        <StackPanel Margin="{TemplateBinding Padding}" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <controls:M3Icon x:Name="PART_CheckIcon"
+                                             Kind="Check"
+                                             Size="14"
+                                             StrokeThickness="2.2"
+                                             Foreground="{TemplateBinding Foreground}"
+                                             IsVisible="False" />
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ToggleButton.m3-chip:pointerover /template/ Border#PART_ChipState">
+        <Setter Property="Opacity" Value="0.08" />
+    </Style>
+    <Style Selector="ToggleButton.m3-chip:checked">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainer}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ToggleButton.m3-chip:checked /template/ controls|M3Icon#PART_CheckIcon">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+    <!-- M3 Expressive Switch -->
+    <Style Selector="ToggleButton.m3-switch">
+        <Setter Property="Width" Value="52" />
+        <Setter Property="Height" Value="32" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerHighest}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3Outline}" />
+        <Setter Property="BorderThickness" Value="2" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Track"
+                        Width="52" Height="32"
+                        CornerRadius="16"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.18" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <Panel>
+                        <Border x:Name="PART_Thumb"
+                                Width="16" Height="16"
+                                CornerRadius="14"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Center"
+                                Margin="6,0,0,0"
+                                Background="{DynamicResource M3Outline}">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Width" Duration="0:0:0.18" Easing="CubicEaseOut" />
+                                    <DoubleTransition Property="Height" Duration="0:0:0.18" Easing="CubicEaseOut" />
+                                    <ThicknessTransition Property="Margin" Duration="0:0:0.22" Easing="CubicEaseOut" />
+                                    <BrushTransition Property="Background" Duration="0:0:0.15" />
+                                </Transitions>
+                            </Border.Transitions>
+                            <controls:M3Icon x:Name="PART_SwitchCheck"
+                                             Kind="Check"
+                                             Size="14"
+                                             StrokeThickness="2.4"
+                                             Foreground="{DynamicResource M3OnPrimaryContainer}"
+                                             IsVisible="False"
+                                             HorizontalAlignment="Center"
+                                             VerticalAlignment="Center" />
+                        </Border>
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="ToggleButton.m3-switch:pressed /template/ Border#PART_Thumb">
+        <Setter Property="Width" Value="26" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Margin" Value="2,0,0,0" />
+    </Style>
+    <Style Selector="ToggleButton.m3-switch:checked">
+        <Setter Property="Background" Value="{DynamicResource M3Primary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3Primary}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+    <Style Selector="ToggleButton.m3-switch:checked /template/ Border#PART_Thumb">
+        <Setter Property="Width" Value="24" />
+        <Setter Property="Height" Value="24" />
+        <Setter Property="Margin" Value="24,0,0,0" />
+        <Setter Property="Background" Value="{DynamicResource M3OnPrimary}" />
+    </Style>
+    <Style Selector="ToggleButton.m3-switch:checked:pressed /template/ Border#PART_Thumb">
+        <Setter Property="Width" Value="28" />
+        <Setter Property="Height" Value="26" />
+        <Setter Property="Margin" Value="21,0,0,0" />
+    </Style>
+    <Style Selector="ToggleButton.m3-switch:checked /template/ controls|M3Icon#PART_SwitchCheck">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+
+    <!-- M3 CheckBox Style -->
+    <Style Selector="CheckBox.m3-check">
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="10" Background="Transparent">
+                    <Border x:Name="PART_CheckBox"
+                            Width="18"
+                            Height="18"
+                            CornerRadius="2"
+                            BorderThickness="2"
+                            BorderBrush="{DynamicResource M3Outline}"
+                            Background="Transparent"
+                            VerticalAlignment="Center">
+                        <controls:M3Icon x:Name="PART_CheckGlyph"
+                                         Kind="Check"
+                                         Size="13"
+                                         StrokeThickness="2.5"
+                                         Foreground="{DynamicResource M3OnPrimary}"
+                                         IsVisible="False"
+                                         HorizontalAlignment="Center"
+                                         VerticalAlignment="Center" />
+                    </Border>
+                    <ContentPresenter Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      VerticalAlignment="Center" />
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="CheckBox.m3-check:pointerover /template/ Border#PART_CheckBox">
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OnSurface}" />
+    </Style>
+    <Style Selector="CheckBox.m3-check:checked /template/ Border#PART_CheckBox">
+        <Setter Property="Background" Value="{DynamicResource M3Primary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3Primary}" />
+    </Style>
+    <Style Selector="CheckBox.m3-check:checked /template/ controls|M3Icon#PART_CheckGlyph">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+</Styles>

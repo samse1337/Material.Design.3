@@ -1,0 +1,128 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:MaterialDesign3.Controls"
+             x:Class="MaterialDesign3.Controls.M3FabMenu">
+
+    <UserControl.Styles>
+        <Style Selector="Button.fab-menu-pill">
+            <Setter Property="Background" Value="{DynamicResource M3PrimaryContainer}" />
+            <Setter Property="Foreground" Value="{DynamicResource M3OnPrimaryContainer}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="21" />
+            <Setter Property="Height" Value="42" />
+            <Setter Property="Padding" Value="14,0,18,0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="PART_PillRoot"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            BoxShadow="0 6 18 0 #30000000"
+                            ClipToBounds="True">
+                        <Panel>
+                            <Border x:Name="PART_State"
+                                    Background="{TemplateBinding Foreground}"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    Opacity="0"
+                                    IsHitTestVisible="False">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                            <controls:M3RippleLayer RippleBrush="{TemplateBinding Foreground}" ClipCornerRadius="24" />
+                            <ContentPresenter Margin="{TemplateBinding Padding}"
+                                              Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              VerticalAlignment="Center" />
+                        </Panel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.fab-menu-pill:pointerover /template/ Border#PART_State">
+            <Setter Property="Opacity" Value="0.08" />
+        </Style>
+        <Style Selector="Button.fab-menu-pill:pressed /template/ Border#PART_State">
+            <Setter Property="Opacity" Value="0.14" />
+        </Style>
+
+        <Style Selector="Button.fab-menu-trigger">
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border x:Name="PART_TriggerBorder"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            BoxShadow="0 8 24 0 #3C000000"
+                            ClipToBounds="True">
+                        <Panel>
+                            <Border x:Name="PART_State"
+                                    Background="{TemplateBinding Foreground}"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    Opacity="0"
+                                    IsHitTestVisible="False">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                            <controls:M3RippleLayer RippleBrush="{TemplateBinding Foreground}"
+                                                    ClipCornerRadius="{TemplateBinding CornerRadius}" />
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              HorizontalAlignment="Center"
+                                              VerticalAlignment="Center" />
+                        </Panel>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="Button.fab-menu-trigger:pointerover /template/ Border#PART_State">
+            <Setter Property="Opacity" Value="0.08" />
+        </Style>
+        <Style Selector="Button.fab-menu-trigger:pressed /template/ Border#PART_State">
+            <Setter Property="Opacity" Value="0.14" />
+        </Style>
+    </UserControl.Styles>
+
+    <Panel>
+        <Border x:Name="PART_Backdrop"
+                Background="{DynamicResource M3Scrim}"
+                Opacity="0"
+                IsHitTestVisible="False"
+                PointerPressed="OnBackdropPointerPressed" />
+
+        <StackPanel HorizontalAlignment="Right"
+                    VerticalAlignment="Bottom"
+                    Margin="0,0,16,16"
+                    Spacing="10">
+            <StackPanel x:Name="PART_MenuList"
+                        Spacing="8"
+                        HorizontalAlignment="Right"
+                        IsHitTestVisible="False"
+                        IsVisible="False" />
+
+            <Button x:Name="PART_TriggerButton"
+                    Classes="fab-menu-trigger"
+                    Width="52"
+                    Height="52"
+                    CornerRadius="16"
+                    HorizontalAlignment="Right"
+                    Background="{DynamicResource M3PrimaryContainer}"
+                    Foreground="{DynamicResource M3OnPrimaryContainer}"
+                    Click="OnTriggerClick"
+                    ToolTip.Tip="Quick Actions">
+                <controls:M3Icon x:Name="PART_TriggerIcon"
+                                 Kind="Add"
+                                 Size="22"
+                                 StrokeThickness="2.2"
+                                 Foreground="{Binding #PART_TriggerButton.Foreground}" />
+            </Button>
+        </StackPanel>
+    </Panel>
+</UserControl>

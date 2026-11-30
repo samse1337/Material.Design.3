@@ -1,0 +1,49 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:MaterialDesign3.Controls"
+        xmlns:motion="using:MaterialDesign3.Motion">
+    <!-- M3 Popups: MenuFlyout & Flyout with 120Hz Dropdown Animation -->
+    <Style Selector="MenuFlyoutPresenter, FlyoutPresenter">
+        <Setter Property="motion:M3MotionBehavior.AnimateDropdown" Value="True" />
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainer}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="6" />
+    </Style>
+    <Style Selector="MenuItem">
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="12,9" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+    </Style>
+    <Style Selector="ToolTip">
+        <Setter Property="Background" Value="{DynamicResource M3InverseSurface}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3InverseOnSurface}" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="Padding" Value="10,6" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <!-- Slim M3 Pill ScrollBar -->
+    <Style Selector="ScrollBar:vertical">
+        <Setter Property="Width" Value="8" />
+        <Setter Property="AllowAutoHide" Value="True" />
+    </Style>
+    <Style Selector="ScrollBar:vertical /template/ Thumb">
+        <Setter Property="Background" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="MinHeight" Value="32" />
+    </Style>
+    <Style Selector="ScrollBar:vertical /template/ Thumb:pointerover">
+        <Setter Property="Background" Value="{DynamicResource M3Outline}" />
+    </Style>
+
+
+    <!-- Badge -->
+    <Style Selector="Border.m3-badge">
+        <Setter Property="Background" Value="{DynamicResource M3TertiaryContainer}" />
+        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Padding" Value="10,4" />
+    </Style>
+</Styles>

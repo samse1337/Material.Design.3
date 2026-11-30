@@ -1,0 +1,243 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="using:MaterialDesign3.Controls"
+        xmlns:motion="using:MaterialDesign3.Motion">
+    <!-- Shared M3 Button Template -->
+    <Style Selector="Button.m3-filled, Button.m3-tonal, Button.m3-outlined, Button.m3-text, Button.m3-elevated, Button.m3-icon, Button.m3-fab, Button.m3-danger">
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_Root"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True">
+                    <Panel>
+                        <Border x:Name="PART_StateLayer"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Background="{TemplateBinding Foreground}"
+                                Opacity="0"
+                                IsHitTestVisible="False">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+                        <controls:M3RippleLayer RippleBrush="{TemplateBinding Foreground}"
+                                                ClipCornerRadius="{TemplateBinding CornerRadius}" />
+                        <ContentPresenter Margin="{TemplateBinding Padding}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.m3-filled:pointerover /template/ Border#PART_StateLayer,
+                     Button.m3-tonal:pointerover /template/ Border#PART_StateLayer,
+                     Button.m3-outlined:pointerover /template/ Border#PART_StateLayer,
+                     Button.m3-text:pointerover /template/ Border#PART_StateLayer,
+                     Button.m3-elevated:pointerover /template/ Border#PART_StateLayer,
+                     Button.m3-icon:pointerover /template/ Border#PART_StateLayer,
+                     Button.m3-fab:pointerover /template/ Border#PART_StateLayer,
+                     Button.m3-danger:pointerover /template/ Border#PART_StateLayer">
+        <Setter Property="Opacity" Value="0.08" />
+    </Style>
+    <Style Selector="Button.m3-filled:pressed /template/ Border#PART_StateLayer,
+                     Button.m3-tonal:pressed /template/ Border#PART_StateLayer,
+                     Button.m3-outlined:pressed /template/ Border#PART_StateLayer,
+                     Button.m3-text:pressed /template/ Border#PART_StateLayer,
+                     Button.m3-elevated:pressed /template/ Border#PART_StateLayer,
+                     Button.m3-icon:pressed /template/ Border#PART_StateLayer,
+                     Button.m3-fab:pressed /template/ Border#PART_StateLayer,
+                     Button.m3-danger:pressed /template/ Border#PART_StateLayer">
+        <Setter Property="Opacity" Value="0.12" />
+    </Style>
+    <Style Selector="Button.m3-filled:disabled /template/ Border#PART_Root,
+                     Button.m3-tonal:disabled /template/ Border#PART_Root,
+                     Button.m3-outlined:disabled /template/ Border#PART_Root,
+                     Button.m3-text:disabled /template/ Border#PART_Root,
+                     Button.m3-elevated:disabled /template/ Border#PART_Root,
+                     Button.m3-danger:disabled /template/ Border#PART_Root">
+        <Setter Property="Opacity" Value="0.38" />
+    </Style>
+
+    <Style Selector="Button.m3-filled">
+        <Setter Property="Background" Value="{DynamicResource M3Primary}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnPrimary}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="24,10" />
+        <Setter Property="MinHeight" Value="40" />
+    </Style>
+
+    <Style Selector="Button.m3-elevated">
+        <Setter Property="Background" Value="{DynamicResource M3SurfaceContainerLow}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3Primary}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="24,10" />
+        <Setter Property="MinHeight" Value="40" />
+    </Style>
+    <Style Selector="Button.m3-elevated /template/ Border#PART_Root">
+        <Setter Property="BoxShadow" Value="0 2 8 0 #28000000" />
+    </Style>
+
+    <Style Selector="Button.m3-tonal">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainer}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="20,10" />
+        <Setter Property="MinHeight" Value="40" />
+    </Style>
+
+    <Style Selector="Button.m3-danger">
+        <Setter Property="Background" Value="{DynamicResource M3ErrorContainer}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnErrorContainer}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="18,9" />
+        <Setter Property="MinHeight" Value="40" />
+    </Style>
+
+    <Style Selector="Button.m3-outlined">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3Primary}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="22,9" />
+        <Setter Property="MinHeight" Value="40" />
+    </Style>
+
+    <Style Selector="Button.m3-text">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3Primary}" />
+        <Setter Property="CornerRadius" Value="20" />
+        <Setter Property="Padding" Value="14,8" />
+        <Setter Property="MinHeight" Value="40" />
+    </Style>
+
+    <Style Selector="Button.m3-icon">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurfaceVariant}" />
+        <Setter Property="Width" Value="40" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="20" />
+    </Style>
+
+    <Style Selector="Button.m3-fab">
+        <Setter Property="Background" Value="{DynamicResource M3PrimaryContainer}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnPrimaryContainer}" />
+        <Setter Property="CornerRadius" Value="16" />
+        <Setter Property="Padding" Value="16" />
+    </Style>
+    <Style Selector="Button.m3-fab /template/ Border#PART_Root">
+        <Setter Property="BoxShadow" Value="0 6 18 0 #28000000" />
+    </Style>
+
+    <!-- Official M3 Segmented Button Radio Group -->
+    <Style Selector="RadioButton.m3-conn-left, RadioButton.m3-conn-mid, RadioButton.m3-conn-right">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSurface}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource M3OutlineVariant}" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="FontWeight" Value="Medium" />
+        <Setter Property="Padding" Value="18,0" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <BrushTransition Property="Background" Duration="0:0:0.15" />
+            </Transitions>
+        </Setter>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True">
+                    <Panel>
+                        <Border x:Name="PART_ConnState"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                Opacity="0"
+                                IsHitTestVisible="False">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+                        <controls:M3RippleLayer RippleBrush="{TemplateBinding Foreground}"
+                                                ClipCornerRadius="{TemplateBinding CornerRadius}" />
+                        <StackPanel Margin="{TemplateBinding Padding}"
+                                    Orientation="Horizontal"
+                                    Spacing="6"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                            <controls:M3Icon x:Name="PART_ConnCheck"
+                                             Kind="Check"
+                                             Size="15"
+                                             StrokeThickness="2.2"
+                                             Foreground="{TemplateBinding Foreground}"
+                                             IsVisible="False"
+                                             VerticalAlignment="Center" />
+                            <ContentPresenter Content="{TemplateBinding Content}"
+                                              ContentTemplate="{TemplateBinding ContentTemplate}"
+                                              VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="RadioButton.m3-conn-left">
+        <Setter Property="CornerRadius" Value="20,0,0,20" />
+        <Setter Property="BorderThickness" Value="1,1,1,1" />
+    </Style>
+    <Style Selector="RadioButton.m3-conn-mid">
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="BorderThickness" Value="0,1,1,1" />
+    </Style>
+    <Style Selector="RadioButton.m3-conn-right">
+        <Setter Property="CornerRadius" Value="0,20,20,0" />
+        <Setter Property="BorderThickness" Value="0,1,1,1" />
+    </Style>
+    <Style Selector="RadioButton.m3-conn-left:pointerover /template/ Border#PART_ConnState,
+                     RadioButton.m3-conn-mid:pointerover /template/ Border#PART_ConnState,
+                     RadioButton.m3-conn-right:pointerover /template/ Border#PART_ConnState">
+        <Setter Property="Opacity" Value="0.08" />
+    </Style>
+    <Style Selector="RadioButton.m3-conn-left:pressed /template/ Border#PART_ConnState,
+                     RadioButton.m3-conn-mid:pressed /template/ Border#PART_ConnState,
+                     RadioButton.m3-conn-right:pressed /template/ Border#PART_ConnState">
+        <Setter Property="Opacity" Value="0.12" />
+    </Style>
+    <Style Selector="RadioButton.m3-conn-left:checked, RadioButton.m3-conn-mid:checked, RadioButton.m3-conn-right:checked">
+        <Setter Property="Background" Value="{DynamicResource M3SecondaryContainer}" />
+        <Setter Property="Foreground" Value="{DynamicResource M3OnSecondaryContainer}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="RadioButton.m3-conn-left:checked /template/ controls|M3Icon#PART_ConnCheck,
+                     RadioButton.m3-conn-mid:checked /template/ controls|M3Icon#PART_ConnCheck,
+                     RadioButton.m3-conn-right:checked /template/ controls|M3Icon#PART_ConnCheck">
+        <Setter Property="IsVisible" Value="True" />
+    </Style>
+
+</Styles>

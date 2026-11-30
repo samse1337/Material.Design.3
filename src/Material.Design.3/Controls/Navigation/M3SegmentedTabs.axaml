@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MaterialDesign3.Controls.M3SegmentedTabs">
+    <!-- Material 3 Capsule Segmented Control with recessed track & 120Hz spring sliding pill -->
+    <Border Height="40"
+            HorizontalAlignment="Left"
+            CornerRadius="20"
+            Background="{DynamicResource M3SegmentTrack}"
+            BorderBrush="{DynamicResource M3OutlineVariant}"
+            BorderThickness="1"
+            Padding="3">
+        <Panel>
+            <Canvas IsHitTestVisible="False">
+                <Border x:Name="PART_Slider"
+                        Canvas.Left="0"
+                        Canvas.Top="0"
+                        Height="32"
+                        Width="88"
+                        CornerRadius="16"
+                        Background="{DynamicResource M3SegmentPill}"
+                        BoxShadow="0 1 4 0 #20000000" />
+            </Canvas>
+            <StackPanel x:Name="PART_TabsHost"
+                        Orientation="Horizontal"
+                        Spacing="2" />
+        </Panel>
+    </Border>
+</UserControl>

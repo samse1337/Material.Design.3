@@ -1,0 +1,10 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:m3="https://material.design/avalonia"
+             x:Class="MaterialDesign3.Demo.App"
+             RequestedThemeVariant="Dark">
+    <Application.Styles>
+        <FluentTheme />
+        <m3:MaterialTheme PresetId="m3-baseline" ThemeMode="Dark" MotionScheme="Expressive" />
+    </Application.Styles>
+</Application>
