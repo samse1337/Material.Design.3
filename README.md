@@ -1,7 +1,3 @@
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/icon.png" alt="Material.Design.3 Logo" width="104" height="104" />
-
 # Material.Design.3
 
 **A comprehensive Material Design 3 & Material 3 Expressive UI control library for Avalonia UI**
@@ -12,27 +8,16 @@
 [![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/)
 [![Avalonia](https://img.shields.io/badge/Avalonia-12.1.5-8B44AC)](https://avaloniaui.net/)
 [![Controls](https://img.shields.io/badge/Controls-50%2B-0B57D0)](#component-catalog--previews)
-[![Expressive Shapes](https://img.shields.io/badge/Expressive%20Shapes-36-7D5260)](#motion-physics--36-expressive-shapes)
+[![Expressive Shapes](https://img.shields.io/badge/Expressive%20Shapes-36-7D5260)](#7-motion-physics--36-expressive-shapes)
 [![License: MIT](https://img.shields.io/badge/License-MIT-386A20)](https://github.com/samse1337/Material.Design.3/blob/main/LICENSE)
-
-</div>
 
 ---
 
 `Material.Design.3` brings **Google Material Design 3** and the **Material 3 Expressive** design language natively to desktop **Avalonia UI** (`.NET 10` / `Avalonia 12.1.5`), complete with a VSync-synchronized **2nd-order damped spring physics engine**, **36 pre-sampled 96-point morphing contours**, an **OKLCH perceptual Material You dynamic color engine**, and **50+ production-ready controls** engineered specifically for desktop precision and multi-refresh-rate smoothness.
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>Dark Mode (M3 Baseline · Expressive)</strong><br/><br/>
-      <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/hero-dark.png" alt="Material.Design.3 Dark Mode Hero Preview" width="100%" />
-    </td>
-    <td align="center" width="50%">
-      <strong>Light Mode (Google Blue · Expressive)</strong><br/><br/>
-      <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/hero-light.png" alt="Material.Design.3 Light Mode Hero Preview" width="100%" />
-    </td>
-  </tr>
-</table>
+| Dark Mode (`M3 Baseline · Expressive`) | Light Mode (`Google Blue · Expressive`) |
+| :---: | :---: |
+| ![Material.Design.3 Dark Mode Hero Preview](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/hero-dark.png) | ![Material.Design.3 Light Mode Hero Preview](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/hero-light.png) |
 
 ---
 
@@ -88,7 +73,7 @@ Or add directly to your `.csproj`:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Material.Design.3" Version="1.0.0" />
+  <PackageReference Include="Material.Design.3" Version="1.0.1" />
 </ItemGroup>
 ```
 
@@ -220,9 +205,7 @@ All controls live in namespace **`MaterialDesign3.Controls`** (`xmlns:m3="https:
 | `M3SegmentedButton` | Multi-option pill group with animated sliding selection indicator & checkmarks |
 | `M3SplitButton` | Paired primary action button + expressive dropdown menu trigger with rotating chevron |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/actions.png" alt="Actions Showcase" width="96%" />
-</p>
+![Actions Showcase](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/actions.png)
 
 ---
 
@@ -239,9 +222,7 @@ All controls live in namespace **`MaterialDesign3.Controls`** (`xmlns:m3="https:
 | `M3Snackbar` / `M3SnackbarHost` | Toast queue manager with single/multi-line copy, optional action button, and close trigger |
 | `M3Tooltip` | Plain & Rich multi-line M3 tooltips with hover-bridge tracking, action link, and zero-flicker close debouncing |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/communication.png" alt="Communication and Progress Showcase" width="96%" />
-</p>
+![Communication and Progress Showcase](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/communication.png)
 
 ---
 
@@ -257,9 +238,7 @@ All controls live in namespace **`MaterialDesign3.Controls`** (`xmlns:m3="https:
 | `M3ListItem` | 1-, 2-, and 3-line Material 3 list rows with leading icon/avatar, headline, supporting copy, and trailing controls |
 | `M3Divider` | Full-width, inset, and middle-inset tonal hairlines (`Horizontal` & `Vertical`) |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/containment.png" alt="Containment and Overlays Showcase" width="96%" />
-</p>
+![Containment and Overlays Showcase](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/containment.png)
 
 ---
 
@@ -276,9 +255,7 @@ All controls live in namespace **`MaterialDesign3.Controls`** (`xmlns:m3="https:
 | `M3TabBar` | `Primary` & `Secondary` tab strips with animated indicator sliding & sizing |
 | `M3SegmentedTabs` | Sliding capsule pill tab switcher with 120Hz spring pill tracking |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/navigation.png" alt="Navigation Showcase" width="96%" />
-</p>
+![Navigation Showcase](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/navigation.png)
 
 ---
 
@@ -295,9 +272,7 @@ All controls live in namespace **`MaterialDesign3.Controls`** (`xmlns:m3="https:
 | `M3DatePicker` | Interactive calendar & year-grid picker supporting single-date and highlighted date-range selection + direct keyboard entry |
 | `M3TimePicker` | Interactive radial 12h/24h clock dial with pointer drag angle tracking and keyboard input toggle |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/selection.png" alt="Selection and Pickers Showcase" width="96%" />
-</p>
+![Selection and Pickers Showcase](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/selection.png)
 
 ---
 
@@ -310,9 +285,7 @@ All controls live in namespace **`MaterialDesign3.Controls`** (`xmlns:m3="https:
 | `M3SearchView` | Full expandable live-filtering search overlay (`Docked` / `FullScreen`) with scrollable suggestion list |
 | Style Classes | Native styling for Avalonia `ComboBox` (`m3-combobox`) plus 15-step Roboto typography (`m3-display-l` through `m3-label-s`) |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/inputs.png" alt="Text Inputs and Search Showcase" width="96%" />
-</p>
+![Text Inputs and Search Showcase](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/inputs.png)
 
 ---
 
@@ -327,9 +300,7 @@ All controls live in namespace **`MaterialDesign3.Controls`** (`xmlns:m3="https:
 | `M3HelloSplash` | Expressive calligraphic SVG/stroke reveal splash primitive |
 | `M3RippleLayer` | GPU-friendly radial pointer ripple overlay for any custom interactive container |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/motion-lab.png" alt="Motion Physics and 36 Expressive Shapes Showcase" width="96%" />
-</p>
+![Motion Physics and 36 Expressive Shapes Showcase](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/motion-lab.png)
 
 ---
 
@@ -344,9 +315,7 @@ All controls live in namespace **`MaterialDesign3.Controls`** (`xmlns:m3="https:
 | `M3Skeleton` | Diagonal 1.4s shimmer placeholder (`Circle`, `Text`, `Rounded`, `Pill`) |
 | `M3PullToRefreshIndicator` | Interactive drag-to-pull threshold arc transitioning smoothly into a 120Hz spinner puck |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/desktop-extended.png" alt="Desktop and Extended Controls Showcase" width="96%" />
-</p>
+![Desktop and Extended Controls Showcase](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/desktop-extended.png)
 
 ---
 

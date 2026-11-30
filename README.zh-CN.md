@@ -1,7 +1,3 @@
-<div align="center">
-
-<img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/icon.png" alt="Material.Design.3 Logo" width="104" height="104" />
-
 # Material.Design.3
 
 **面向 Avalonia UI 的完整 Material Design 3 与 Material 3 Expressive 桌面组件库**
@@ -15,24 +11,13 @@
 [![Expressive Shapes](https://img.shields.io/badge/Expressive%20Shapes-36-7D5260)](#7-物理动效与-36-种-expressive-几何形态)
 [![License: MIT](https://img.shields.io/badge/License-MIT-386A20)](https://github.com/samse1337/Material.Design.3/blob/main/LICENSE)
 
-</div>
-
 ---
 
 `Material.Design.3` 将 **Google Material Design 3** 与全新 **Material 3 Expressive** 设计语言原生引入 **Avalonia UI**（`.NET 10` / `Avalonia 12.1.5`），内置与显示器刷新率同步的 **二阶阻尼弹簧物理引擎**、**36 种统一 96 点闭合轮廓可变形几何体**、**OKLCH 感知均匀 Material You 动态取色引擎**，以及 **50+ 个面向桌面体验打磨的高质量组件**。
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <strong>深色模式（M3 Baseline · Expressive 弹簧方案）</strong><br/><br/>
-      <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/hero-dark.png" alt="Material.Design.3 深色模式预览" width="100%" />
-    </td>
-    <td align="center" width="50%">
-      <strong>浅色模式（Google Blue · Expressive 弹簧方案）</strong><br/><br/>
-      <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/hero-light.png" alt="Material.Design.3 浅色模式预览" width="100%" />
-    </td>
-  </tr>
-</table>
+| 深色模式（`M3 Baseline · Expressive`） | 浅色模式（`Google Blue · Expressive`） |
+| :---: | :---: |
+| ![Material.Design.3 深色模式预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/hero-dark.png) | ![Material.Design.3 浅色模式预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/hero-light.png) |
 
 ---
 
@@ -88,7 +73,7 @@ dotnet add package Material.Design.3
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Material.Design.3" Version="1.0.0" />
+  <PackageReference Include="Material.Design.3" Version="1.0.1" />
 </ItemGroup>
 ```
 
@@ -220,9 +205,7 @@ M3ThemeManager.Instance.SetSchemeVariant(M3SchemeVariant.Vibrant);   // TonalSpo
 | `M3SegmentedButton` | 多段式胶囊单选/多选组，带滑动选中指示与对勾反馈 |
 | `M3SplitButton` | 主操作按钮与可旋转下拉菜单触发器组合的 Expressive 拆分按钮 |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/actions.png" alt="Actions 组件高清预览" width="96%" />
-</p>
+![Actions 组件高清预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/actions.png)
 
 ---
 
@@ -239,9 +222,7 @@ M3ThemeManager.Instance.SetSchemeVariant(M3SchemeVariant.Vibrant);   // TonalSpo
 | `M3Snackbar` / `M3SnackbarHost` | 全局消息提示队列宿主，支持单/多行文本、操作回调与关闭按钮 |
 | `M3Tooltip` | 普通与富文本多行工具提示气泡，带悬停安全桥通道、操作链接与防闪烁关闭保护 |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/communication.png" alt="Communication 组件高清预览" width="96%" />
-</p>
+![Communication 组件高清预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/communication.png)
 
 ---
 
@@ -257,9 +238,7 @@ M3ThemeManager.Instance.SetSchemeVariant(M3SchemeVariant.Vibrant);   // TonalSpo
 | `M3ListItem` | 标准 1 行、2 行、3 行列表项，支持前置图标/头像、主副标题与尾部交互组件 |
 | `M3Divider` | 全宽、左缩进与居中缩进分割线，支持水平与垂直方向 |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/containment.png" alt="Containment 组件高清预览" width="96%" />
-</p>
+![Containment 组件高清预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/containment.png)
 
 ---
 
@@ -276,9 +255,7 @@ M3ThemeManager.Instance.SetSchemeVariant(M3SchemeVariant.Vibrant);   // TonalSpo
 | `M3TabBar` | `Primary` 与 `Secondary` 选项卡栏，支持选中指示条平滑跟随缩放 |
 | `M3SegmentedTabs` | 带 120Hz 弹簧滑动胶囊的紧凑型分段标签切换器 |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/navigation.png" alt="Navigation 组件高清预览" width="96%" />
-</p>
+![Navigation 组件高清预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/navigation.png)
 
 ---
 
@@ -295,9 +272,7 @@ M3ThemeManager.Instance.SetSchemeVariant(M3SchemeVariant.Vibrant);   // TonalSpo
 | `M3DatePicker` | 交互式日历与年份网格选择器，支持单日/区间范围高亮联动与文本输入校验切换 |
 | `M3TimePicker` | 12/24 小时制交互式指针表盘时间选择器，支持拖拽指针与键盘数字输入模式切换 |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/selection.png" alt="Selection 组件高清预览" width="96%" />
-</p>
+![Selection 组件高清预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/selection.png)
 
 ---
 
@@ -310,9 +285,7 @@ M3ThemeManager.Instance.SetSchemeVariant(M3SchemeVariant.Vibrant);   // TonalSpo
 | `M3SearchView` | 可展开实时过滤搜索面板（`Docked` / `FullScreen`），带可滚动建议列表与滚轮隔离 |
 | 样式类 | 原生定制 `ComboBox`（`m3-combobox`）与 15 级 Roboto 排版体系（`m3-display-l` 至 `m3-label-s`） |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/inputs.png" alt="Text Inputs & Search 组件高清预览" width="96%" />
-</p>
+![Text Inputs & Search 组件高清预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/inputs.png)
 
 ---
 
@@ -327,9 +300,7 @@ M3ThemeManager.Instance.SetSchemeVariant(M3SchemeVariant.Vibrant);   // TonalSpo
 | `M3HelloSplash` | 流畅矢量描边渐显开屏文字组件 |
 | `M3RippleLayer` | 高性能径向指针水波纹点击覆盖层 |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/motion-lab.png" alt="Motion Lab 与 36 种 Expressive 形状高清预览" width="96%" />
-</p>
+![Motion Lab 与 36 种 Expressive 形状高清预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/motion-lab.png)
 
 ---
 
@@ -344,9 +315,7 @@ M3ThemeManager.Instance.SetSchemeVariant(M3SchemeVariant.Vibrant);   // TonalSpo
 | `M3Skeleton` | 1.4 秒对角流光骨架屏占位器，内置 `Circle`、`Text`、`Rounded`、`Pill` 预设 |
 | `M3PullToRefreshIndicator` | 可拖拽阈值弧线与方向箭头，到达阈值后无缝过渡为 120Hz 旋转刷新圆盘 |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/desktop-extended.png" alt="Desktop Extended 组件高清预览" width="96%" />
-</p>
+![Desktop Extended 组件高清预览](https://raw.githubusercontent.com/samse1337/Material.Design.3/main/docs/images/desktop-extended.png)
 
 ---
 

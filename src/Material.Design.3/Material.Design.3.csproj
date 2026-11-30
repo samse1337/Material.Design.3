@@ -6,7 +6,7 @@
     <AssemblyName>Material.Design.3</AssemblyName>
     <PackageId>Material.Design.3</PackageId>
     <RootNamespace>MaterialDesign3</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Authors>Samse1337</Authors>
     <Description>Complete Material Design 3 &amp; Material 3 Expressive control library for Avalonia UI with 120Hz spring physics, 36 expressive morphing shapes, dynamic OKLCH color theming, and full component coverage.</Description>
     <PackageTags>avalonia;material-design;material-design-3;md3;expressive;ui;controls</PackageTags>
